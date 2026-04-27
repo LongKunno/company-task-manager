@@ -1,36 +1,19 @@
-# Environment and local secrets
-.env
-.env.*
-!.env.example
-
-# Dependencies
-.venv/
-node_modules/
-__pycache__/
-*.py[cod]
-
-# Build and cache output
-dist/
-build/
-.cache/
-coverage/
-db.sqlite3
-staticfiles/
-
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# BMad generated and personal files
-_bmad-output/
+# Local agent/session state
+.codex
 _bmad/config.user.toml
 _bmad/custom/config.user.toml
 
-# OS/editor noise
+# Local environment
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS/editor
 .DS_Store
-Thumbs.db
-.vscode/
 .idea/
+.vscode/
