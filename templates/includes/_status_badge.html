@@ -1,0 +1,9 @@
+{% if task.status == "todo" %}
+  <span class="status-pill status-todo">Cần làm</span>
+{% elif task.status == "in_progress" %}
+  <span class="status-pill status-progress">Đang làm</span>
+{% elif task.status == "done" %}
+  <span class="status-pill status-done">Hoàn tất</span>
+{% else %}
+  <span class="status-pill status-muted">{{ task.get_status_display }}</span>
+{% endif %}

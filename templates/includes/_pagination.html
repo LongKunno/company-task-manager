@@ -1,0 +1,64 @@
+{% if is_paginated %}
+  <div class="pagination-shell">
+    <nav aria-label="Phân trang">
+      <ul class="pagination pagination-sm mb-0">
+        {% if page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">Trước</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Trước</span></li>
+        {% endif %}
+
+        {% if page_obj.paginator.unknown_total %}
+          <li class="page-item disabled">
+            <span class="page-link">Trang {{ page_obj.number }}</span>
+          </li>
+        {% else %}
+          {% for number in page_range %}
+            {% if number == page_obj.paginator.ELLIPSIS %}
+              <li class="page-item disabled"><span class="page-link">{{ number }}</span></li>
+            {% elif number == page_obj.number %}
+              <li class="page-item active" aria-current="page"><span class="page-link">{{ number }}</span></li>
+            {% else %}
+              <li class="page-item">
+                <a class="page-link" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ number }}">{{ number }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+        {% if page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">Sau</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">Sau</span></li>
+        {% endif %}
+      </ul>
+    </nav>
+
+    <div class="pagination-tools">
+      <form class="pagination-jump" method="get">
+        {% for key, value in pagination_hidden_params %}
+          <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endfor %}
+        <label class="form-label mb-0" for="page-jump">Đến trang</label>
+        <input class="form-control form-control-sm page-number-input" id="page-jump" type="number" name="page" min="1" {% if not page_obj.paginator.unknown_total %}max="{{ page_obj.paginator.num_pages }}"{% endif %} value="{{ page_obj.number }}">
+        <button class="btn btn-outline-primary btn-sm icon-button" type="submit"><i class="bi bi-arrow-right" aria-hidden="true"></i>Đi</button>
+      </form>
+
+      <form class="page-size-form" method="get">
+        {% for key, value in pagination_size_hidden_params %}
+          <input type="hidden" name="{{ key }}" value="{{ value }}">
+        {% endfor %}
+        <label class="form-label mb-0" for="page-size">Dòng/trang</label>
+        <select class="form-select form-select-sm page-size-select" id="page-size" name="page_size" onchange="this.form.submit()">
+          {% for size in page_size_choices %}
+            <option value="{{ size }}" {% if page_size == size %}selected{% endif %}>{{ size }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    </div>
+  </div>
+{% endif %}

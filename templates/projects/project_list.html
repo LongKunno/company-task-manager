@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Project{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1 class="h3 mb-1">Project</h1>
+      <p class="text-secondary mb-0">{{ page_obj.paginator.count }} kết quả · Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-outline-secondary icon-button" href="{% url 'tasks:task_list' %}"><i class="bi bi-list-check" aria-hidden="true"></i>Task</a>
+      <a class="btn btn-primary icon-button" href="{% url 'projects:project_create' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i>Tạo project</a>
+    </div>
+  </div>
+
+  <form class="filter-bar" method="get">
+    <div class="filter-heading">
+      <span><i class="bi bi-search" aria-hidden="true"></i>Tìm kiếm và lọc</span>
+    </div>
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-lg-5">
+        <label class="form-label" for="project-search">Từ khóa</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+          <input class="form-control" id="project-search" type="search" name="q" value="{{ filters.q }}" autocomplete="off" placeholder="Gõ vài ký tự">
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <label class="form-label" for="project-active">Trạng thái</label>
+        <select class="form-select" id="project-active" name="active">
+          <option value="">Tất cả trạng thái</option>
+          <option value="1" {% if filters.active == "1" %}selected{% endif %}>Đang hoạt động</option>
+          <option value="0" {% if filters.active == "0" %}selected{% endif %}>Không hoạt động</option>
+        </select>
+      </div>
+      <div class="col-12 col-sm-auto">
+        <div class="filter-actions">
+          <button class="btn btn-primary icon-button" type="submit"><i class="bi bi-funnel" aria-hidden="true"></i>Lọc</button>
+          <a class="btn btn-outline-secondary icon-button" href="{% url 'projects:project_list' %}"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>Reset</a>
+        </div>
+      </div>
+    </div>
+    {% if filters.q or filters.active %}
+      <div class="filter-summary">
+        {% if filters.q %}<span class="filter-chip">Từ khóa: {{ filters.q }}</span>{% endif %}
+        {% if filters.active == "1" %}<span class="filter-chip">Đang hoạt động</span>{% endif %}
+        {% if filters.active == "0" %}<span class="filter-chip">Không hoạt động</span>{% endif %}
+      </div>
+    {% endif %}
+  </form>
+
+  <div class="table-responsive table-shell">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th><a href="{{ sort_urls.name }}">Tên project</a></th>
+          <th>Trạng thái</th>
+          <th><a href="{{ sort_urls.created_at }}">Ngày tạo</a></th>
+          <th><a href="{{ sort_urls.updated_at }}">Cập nhật</a></th>
+          <th class="text-end">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for project in projects %}
+          <tr>
+            <td>
+              <a class="fw-semibold" href="{{ project.get_absolute_url }}">{{ project.name }}</a>
+              {% if project.description %}<div class="text-secondary small truncate">{{ project.description }}</div>{% endif %}
+            </td>
+            <td>
+              {% if project.is_active %}
+                <span class="badge text-bg-success">Đang hoạt động</span>
+              {% else %}
+                <span class="badge text-bg-secondary">Không hoạt động</span>
+              {% endif %}
+            </td>
+            <td>{{ project.created_at|date:"d/m/Y H:i" }}</td>
+            <td>{{ project.updated_at|date:"d/m/Y H:i" }}</td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-primary icon-only-text" href="{% url 'projects:project_update' project.pk %}"><i class="bi bi-pencil" aria-hidden="true"></i>Sửa</a>
+              <a class="btn btn-sm btn-outline-danger icon-only-text" href="{% url 'projects:project_delete' project.pk %}"><i class="bi bi-trash3" aria-hidden="true"></i>Xóa</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="empty-state">Không có project phù hợp.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include "includes/_pagination.html" %}
+{% endblock %}

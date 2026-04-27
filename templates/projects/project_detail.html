@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.name }}{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1 class="h3 mb-1">{{ project.name }}</h1>
+      <p class="text-secondary mb-0">Tạo {{ project.created_at|date:"d/m/Y H:i" }}</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-outline-primary icon-button" href="{% url 'projects:project_update' project.pk %}"><i class="bi bi-pencil" aria-hidden="true"></i>Sửa</a>
+      <a class="btn btn-primary icon-button" href="{% url 'tasks:task_create' %}?project={{ project.pk }}"><i class="bi bi-plus-lg" aria-hidden="true"></i>Tạo task</a>
+    </div>
+  </div>
+
+  <div class="content-panel">
+    <div class="panel-header">
+      <h2 class="h5 mb-0">Chi tiết project</h2>
+    </div>
+    <dl class="detail-list">
+      <dt>Trạng thái</dt>
+      <dd>
+        {% if project.is_active %}<span class="badge text-bg-success">Đang hoạt động</span>{% else %}<span class="badge text-bg-secondary">Không hoạt động</span>{% endif %}
+      </dd>
+      <dt>Mô tả</dt>
+      <dd>{{ project.description|linebreaksbr|default:"Chưa có mô tả" }}</dd>
+    </dl>
+  </div>
+{% endblock %}

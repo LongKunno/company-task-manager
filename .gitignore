@@ -4,13 +4,18 @@
 !.env.example
 
 # Dependencies
+.venv/
 node_modules/
+__pycache__/
+*.py[cod]
 
 # Build and cache output
 dist/
 build/
 .cache/
 coverage/
+db.sqlite3
+staticfiles/
 
 # Logs
 *.log

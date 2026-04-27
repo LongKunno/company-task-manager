@@ -1,0 +1,7 @@
+{% if task.priority == "high" %}
+  <span class="priority-pill priority-high">Cao</span>
+{% elif task.priority == "medium" %}
+  <span class="priority-pill priority-medium">Trung bình</span>
+{% else %}
+  <span class="priority-pill priority-low">Thấp</span>
+{% endif %}

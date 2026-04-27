@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1 class="h3 mb-1">Dashboard</h1>
+      <p class="text-secondary mb-0">{{ total_tasks }} task đang được theo dõi</p>
+    </div>
+    <div class="page-actions">
+      <a class="btn btn-outline-secondary icon-button" href="{% url 'projects:project_list' %}"><i class="bi bi-folder2-open" aria-hidden="true"></i>Project</a>
+      <a class="btn btn-primary icon-button" href="{% url 'tasks:task_create' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i>Tạo task</a>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    {% for card in status_cards %}
+      <a class="metric-card metric-{{ card.status }}" href="{{ card.url }}">
+        <span class="metric-topline">
+          <span class="metric-icon"><i class="bi {{ card.icon }}" aria-hidden="true"></i></span>
+          <span class="metric-label">{{ card.label }}</span>
+        </span>
+        <span class="metric-value">{{ card.count }}</span>
+        <span class="metric-link">Xem danh sách<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+      </a>
+    {% endfor %}
+    <a class="metric-card metric-danger" href="{{ overdue_url }}">
+      <span class="metric-topline">
+        <span class="metric-icon"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i></span>
+        <span class="metric-label">Task quá hạn</span>
+      </span>
+      <span class="metric-value">{{ overdue_count }}</span>
+      <span class="metric-link">Xử lý ngay<i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </a>
+  </div>
+
+  <div class="content-panel mt-3">
+    <div class="panel-header">
+      <div>
+        <h2 class="h5 mb-1">Task quá hạn gần nhất</h2>
+        <p class="text-secondary mb-0">Ưu tiên xử lý theo hạn cũ nhất</p>
+      </div>
+      <a class="link-action" href="{{ overdue_url }}">Xem tất cả<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Project</th>
+            <th>Assignee</th>
+            <th>Hạn</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for task in overdue_tasks %}
+            <tr>
+              <td><a class="fw-semibold" href="{{ task.get_absolute_url }}">{{ task.title }}</a></td>
+              <td>{{ task.project.name }}</td>
+              <td>{{ task.assignee.username|default:"Chưa gán" }}</td>
+              <td>{{ task.due_date|date:"d/m/Y" }}</td>
+              <td>{% include "includes/_status_badge.html" %}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="5" class="empty-state">Không có task quá hạn.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
